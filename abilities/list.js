@@ -30,7 +30,7 @@ function draw(){
  for(const th of document.querySelectorAll('th[data-sort]')){th.setAttribute('aria-sort',th.dataset.sort===sortKey?(direction===1?'ascending':'descending'):'none');th.querySelector('.ability-sort').textContent=th.dataset.sort===sortKey?(direction===1?'↑':'↓'):'↕';}
 }
 function followHash(){const match=location.hash.match(/^#ability-(\d+)$/);if(!match)return;const id=Number(match[1]);if(!abilities.some(a=>a.id===id))return;search.value='#'+id;availability.value='';expanded.add(id);draw();}
-async function load(){try{const response=await fetch('data/abilities.json');if(!response.ok)throw Error('特性数据加载失败，请刷新重试。');abilities=await response.json();el('ability-total').textContent=abilities.length;draw();followHash();}catch(e){el('abilities-status').textContent=e.message;}}
+async function load(){try{const response=await fetch('data/abilities.json?v=8a1d5c4aaaf5');if(!response.ok)throw Error('特性数据加载失败，请刷新重试。');abilities=await response.json();el('ability-total').textContent=abilities.length;draw();followHash();}catch(e){el('abilities-status').textContent=e.message;}}
 search.addEventListener('input',draw);availability.addEventListener('change',draw);
 el('reset-abilities').onclick=()=>{search.value='';availability.value='';draw();search.focus();};
 for(const th of document.querySelectorAll('th[data-sort]'))th.querySelector('button').onclick=()=>{if(sortKey===th.dataset.sort)direction*=-1;else{sortKey=th.dataset.sort;direction=1;}draw();};

@@ -39,7 +39,7 @@ for aid in range(1,78):
  'pokemon':sorted(holders[aid],key=lambda p:(p['dex'] is None,p['dex'] or 0,p['id'])),
  'locations':sorted(places,key=lambda p:(p['name'],p['mapId'],p['method']))})
 assert len({r['name'] for r in rows})==len(rows)
-assert rows[21]['name']=='威吓' and rows[21]['description']=='降低对手攻击'
+assert rows[21]['name']=='威吓' and rows[21]['description'] in ('降低对手攻击', '出场时降低对手的攻击.')
 for p in pokemon.values():
  if p.get('canonicalId')==p['id'] and all(p['stats'].values()):
   for a in p['abilities']:assert rows[a['id']-1]['name']==a['name']

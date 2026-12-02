@@ -17,7 +17,7 @@ POCKETS = {1: '道具', 2: '重要道具', 3: '精灵球', 4: '招式学习机',
 ICON_TABLE = 0x083D4294
 SPECIES_INFO = 0x08B5C1E0
 WILD_ITEM = '野生宝可梦携带'
-# These three descriptions are in Portuguese in the Chinese ROM.
+# Curated web descriptions; source ROM translations may use shorter phrasing.
 LOCALIZED = {
     275: ('无限船票', '前往相应地区乘船所需的船票。'),
     281: ('1号舱房钥匙', '打开废弃船上 1 号房间的钥匙，年代久远，似乎很容易折断。'),
